@@ -18,3 +18,4 @@ The three `work-*.jpg` files that were PNG originals were converted to JPEG (qua
 | work-photos.jpg | 2015/04/Countryclub.png |
 | work-beard.jpg | 2017/09/beard2365.jpg |
 | work-high-profile.jpg | 2017/09/With-princesses-480x480.jpg |
+| favicon.ico (site root) | https://santa-kevin.com/favicon.ico |

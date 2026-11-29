@@ -11,7 +11,7 @@
   <meta property="og:image" content="images/hero-southgate-parade.jpg">
   <!-- At cutover: add <link rel="canonical"> and og:url with the real domain. -->
   <meta name="theme-color" content="#ee0000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%85%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Love+Ya+Like+A+Sister&display=swap">
@@ -57,6 +57,7 @@
 
   <main id="main">
     <section class="hero" aria-label="Featured photos" aria-roledescription="carousel">
+      <div class="hero-stage">
       <div class="slides">
         <figure class="slide is-active" aria-roledescription="slide" aria-label="1 of 3">
           <img src="images/hero-southgate-parade.jpg" width="948" height="676" alt="Santa Kevin and Mrs. Claus at the Southgate Children's Parade">
@@ -74,6 +75,7 @@
       <button class="hero-btn hero-prev" type="button" aria-label="Previous slide">&#8249;</button>
       <button class="hero-btn hero-next" type="button" aria-label="Next slide">&#8250;</button>
       <div class="hero-dots" role="group" aria-label="Choose slide"></div>
+      </div>
     </section>
 
     <section class="intro">
@@ -143,23 +145,22 @@
       </div>
     </section>
 
-    <section id="contact" class="contact">
-      <div class="container">
-        <h2>Contact Santa</h2>
-        <p>Santa Kevin is based in Orange County, California and is available to surrounding counties.</p>
-        <p>Have questions? Ready to book an event? Email Santa! <a href="mailto:santa@santa-kevin.com">santa@santa-kevin.com</a></p>
-        <p>(Grown-ups only please.)</p>
-        <div class="map">
-          <iframe title="Map of Cypress, California" src="https://maps.google.com/maps?q=Cypress,+California,+USA&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <section class="contact-quote">
+      <div class="container cq-grid">
+        <div id="contact" class="cq-contact">
+          <h2>Contact Santa</h2>
+          <p>Santa Kevin is based in Orange County, California and is available to surrounding counties.</p>
+          <p>Have questions? Ready to book an event? Email Santa! <a href="mailto:santa@santa-kevin.com">santa@santa-kevin.com</a></p>
+          <p>(Grown-ups only please.)</p>
+          <div class="map">
+            <iframe title="Map of Cypress, California" src="https://maps.google.com/maps?q=Cypress,+California,+USA&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section id="quote" class="quote">
-      <div class="container">
-        <h2>Request a Quote</h2>
-        <div class="embed-panel">
+        <div id="quote" class="cq-quote">
+          <h2>Request a Quote</h2>
+          <div class="embed-panel">
 <div id="gigsalad_quote_widget"></div><script>var gscqForm;(function(d,t){var s=d.createElement(t),options={path:'51958'};s.src='https://www.gigsalad.com/js/quote_widget.min.js';s.onload=s.onreadystatechange=function(){var rs=this.readyState;if(rs)if(rs!='complete')if(rs!='loaded')return;try{gscqForm=new GsContactForm();gscqForm.initialize(options);gscqForm.display();}catch(e){}};var scr=d.getElementsByTagName(t)[0],par=scr.parentNode;par.insertBefore(s,scr);})(document,'script');</script>
+          </div>
         </div>
       </div>
     </section>

@@ -83,12 +83,14 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------- Hero carousel ---------- */
-.hero { position: relative; background: #000; overflow: hidden; }
-.slides { position: relative; aspect-ratio: 16 / 10; max-height: 600px; width: 100%; }
-@media (min-width: 700px) { .slides { aspect-ratio: 16 / 7; } }
+/* Image stage is width-limited so portrait-ish photos are not cropped;
+   the page background shows on either side on wide screens. */
+.hero { position: relative; padding: 1rem 0; overflow: hidden; }
+.hero-stage { position: relative; width: min(100%, 840px); margin: 0 auto; background: #000; }
+.slides { position: relative; aspect-ratio: 7 / 5; width: 100%; }
 .slide { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease; }
 .slide.is-active { opacity: 1; visibility: visible; }
-.slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.slide img { width: 100%; height: 100%; object-fit: contain; }
 .slide figcaption {
   position: absolute; left: 0; right: 0; bottom: 2.5rem; text-align: center;
   font-size: clamp(1.4rem, 5vw, 3rem); color: #fff; padding: .25rem 1rem;
@@ -132,19 +134,26 @@ section { padding: 2.5rem 0; }
 .card-body { padding: 1rem; }
 .card-body p { margin: 0; }
 
-.reviews, .quote { background: rgba(0, 0, 0, .55); }
+.reviews { background: rgba(0, 0, 0, .55); }
 .embed-panel {
   background: #fff; color: #222; border-radius: 6px; padding: 1rem; margin-top: 1rem;
   min-height: 120px; overflow-x: auto;
 }
 .embed-panel a { color: #b00000; }
 
-.contact {
+.contact-quote {
   background: #e20f00 url("../images/bg-contact.jpg") center / cover no-repeat;
-  text-align: center;
 }
-.contact .container { background: rgba(0, 0, 0, .35); padding: 1.5rem 1rem; border-radius: 6px; }
-.contact p { font-size: 1.15rem; }
+.cq-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.cq-contact, .cq-quote { background: rgba(0, 0, 0, .35); padding: 1.5rem 1rem; border-radius: 6px; min-width: 0; }
+.cq-contact { text-align: center; }
+.cq-contact p { font-size: 1.15rem; }
+.cq-quote .embed-panel { margin-top: 1rem; }
+/* The GigSalad quote form is a fixed 540x580 box: sit side by side when it fits. */
+@media (min-width: 1000px) {
+  .cq-grid { grid-template-columns: minmax(0, 1fr) 572px; align-items: start; }
+  .cq-quote .embed-panel { width: 540px; min-height: 580px; padding: 0; margin-left: auto; margin-right: auto; }
+}
 .map { margin-top: 1.5rem; }
 .map iframe { width: 100%; height: 320px; border: 0; border-radius: 6px; }
 @media (min-width: 700px) { .map iframe { height: 400px; } }
