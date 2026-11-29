@@ -1,0 +1,159 @@
+/* Santa Kevin – static site styles. Mobile-first. */
+:root {
+  --red: #ee0000;
+  --red-light: #f34d4d;
+  --header-h: 64px;
+  --font: "Love Ya Like A Sister", Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.5;
+  color: #fff;
+  background: #7a0a0a url("../images/bg-page.jpg") repeat;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: #ffc; }
+a:hover { color: #fff; }
+a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+h2 { font-size: clamp(1.8rem, 5vw, 2.6rem); text-align: center; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; }
+
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: .5rem; top: -4rem; z-index: 200;
+  background: #fff; color: #000; padding: .5rem 1rem;
+}
+.skip-link:focus { top: .5rem; }
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--red);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
+}
+.header-inner {
+  max-width: 1100px; margin: 0 auto; padding: 0 1rem;
+  min-height: var(--header-h);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+}
+.brand { display: flex; flex-direction: column; text-decoration: none; color: #fff; padding: .4rem 0; }
+.brand-name { font-size: 1.5rem; line-height: 1.1; }
+.brand-tagline { font-size: .8rem; opacity: .9; }
+
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .25rem; }
+.site-nav a {
+  display: block; padding: .6rem .9rem; color: #fff; text-decoration: none;
+  font-weight: bold; font-size: 1rem; border-radius: 4px;
+}
+.site-nav a:hover { background: rgba(0, 0, 0, .25); }
+
+.nav-toggle { display: none; }
+
+/* Collapse nav on narrow screens (only when JS can toggle it). */
+@media (max-width: 699px) {
+  .js .nav-toggle {
+    display: block; background: transparent; border: 0; padding: .6rem; cursor: pointer;
+  }
+  .nav-toggle-bar { display: block; width: 26px; height: 3px; margin: 5px 0; background: #fff; border-radius: 2px; }
+  .js .site-nav { display: none; width: 100%; }
+  .js .site-nav.is-open { display: block; padding-bottom: .5rem; }
+  .site-nav ul { flex-direction: column; }
+  .site-nav a { padding: .8rem .5rem; }
+}
+
+/* ---------- Hero carousel ---------- */
+.hero { position: relative; background: #000; overflow: hidden; }
+.slides { position: relative; aspect-ratio: 16 / 10; max-height: 600px; width: 100%; }
+@media (min-width: 700px) { .slides { aspect-ratio: 16 / 7; } }
+.slide { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease; }
+.slide.is-active { opacity: 1; visibility: visible; }
+.slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.slide figcaption {
+  position: absolute; left: 0; right: 0; bottom: 2.5rem; text-align: center;
+  font-size: clamp(1.4rem, 5vw, 3rem); color: #fff; padding: .25rem 1rem;
+  text-shadow: 0 2px 6px #000, 0 0 2px #000;
+  background: rgba(0, 0, 0, .25);
+}
+.hero-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(0, 0, 0, .5); color: #fff; font-size: 1.8rem; line-height: 1;
+}
+.hero-btn:hover { background: var(--red); }
+.hero-prev { left: .5rem; }
+.hero-next { right: .5rem; }
+.hero-dots { position: absolute; bottom: .6rem; left: 0; right: 0; display: flex; justify-content: center; gap: .6rem; z-index: 2; }
+.hero-dots button {
+  width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 2px solid #fff;
+  background: transparent; cursor: pointer;
+}
+.hero-dots button[aria-current="true"] { background: #fff; }
+/* Without JS there is nothing to control; show only the first slide. */
+.hero-btn, .hero-dots { display: none; }
+.js .hero-btn { display: block; }
+.js .hero-dots { display: flex; }
+
+/* ---------- Sections ---------- */
+section { padding: 2.5rem 0; }
+.intro .container {
+  background: rgba(0, 0, 0, .5); padding: 1.5rem; border-radius: 6px; font-weight: bold;
+  max-width: 900px;
+}
+.intro h1 { text-align: center; }
+
+.work { background: #f3f3f3 url("../images/bg-work.jpg") top / cover; }
+.work h2 { color: #fff; text-shadow: 0 2px 4px #000; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+@media (min-width: 600px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.card { background: rgba(0, 0, 0, .55); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top center; }
+.card-body { padding: 1rem; }
+.card-body p { margin: 0; }
+
+.reviews, .quote { background: rgba(0, 0, 0, .55); }
+.embed-panel {
+  background: #fff; color: #222; border-radius: 6px; padding: 1rem; margin-top: 1rem;
+  min-height: 120px; overflow-x: auto;
+}
+.embed-panel a { color: #b00000; }
+
+.contact {
+  background: #e20f00 url("../images/bg-contact.jpg") center / cover no-repeat;
+  text-align: center;
+}
+.contact .container { background: rgba(0, 0, 0, .35); padding: 1.5rem 1rem; border-radius: 6px; }
+.contact p { font-size: 1.15rem; }
+.map { margin-top: 1.5rem; }
+.map iframe { width: 100%; height: 320px; border: 0; border-radius: 6px; }
+@media (min-width: 700px) { .map iframe { height: 400px; } }
+
+.site-footer { background: #f3f3f3; color: #333; text-align: center; padding: 1.5rem 0; }
+.site-footer p { margin: .25rem 0; }
+.site-footer a { color: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .slide { transition: none; }
+}
