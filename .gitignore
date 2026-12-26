@@ -1,3 +1,4 @@
 # WordPress export: contains author email addresses, do not publish.
 santakevin.wordpress.*.xml
 .DS_Store
+docs/dns-*.png

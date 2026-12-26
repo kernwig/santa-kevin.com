@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found – Santa Kevin</title>
+  <script>
+    // Old WordPress URLs (/wp/...) go to the home page.
+    if (/^\/wp(\/|$)/.test(location.pathname)) location.replace('/');
+  </script>
+  <!-- Absolute paths: this page is served for missing URLs at any depth. -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <style>
+    body { margin: 0; padding: 20vh 1rem 0; text-align: center; font: 1.125rem/1.5 system-ui, sans-serif; color: #222; background: #fff; }
+    a { color: #b00000; }
+  </style>
+</head>
+<body>
+  <h1>Page not found</h1>
+  <p>Santa checked his list twice, but this page isn't on it.</p>
+  <p><a href="/">Go to the Santa Kevin home page</a></p>
+</body>
+</html>
